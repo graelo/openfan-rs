@@ -47,6 +47,12 @@ and this project adheres to
 - Update `url` to 2.5.9 in `Cargo.lock`, fixing RUSTSEC-2026-0592: a stack
   overflow in `Url::origin()` on nested `blob:` URLs, reachable in this
   workspace through `reqwest` and `tower-http`.
+- Update `serde_json` to 1.0.157 in `Cargo.lock`, fixing RUSTSEC-2026-0649
+  (deserializing `RawValue` from a `Map` skips JSON validation),
+  RUSTSEC-2026-0650 (stack overflow when parsing deeply nested untrusted
+  input), and RUSTSEC-2026-0659 (undefined behavior deserializing `bool`
+  map keys with non-ASCII JSON keys). Also update the yanked
+  `pin-project-lite` to 0.2.19.
 
 ## [0.2.0] (2026-01-04)
 
